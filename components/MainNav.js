@@ -14,10 +14,10 @@ export default function MainNav() {
 
   function handleSubmit(e) {
     e.preventDefault();
-    setIsExpanded(false); // 🔧 送出表單時關閉 navbar
+    setIsExpanded(false); // 送出表單時關閉 navbar
   
     const queryString = `title=true&q=${searchField}`;
-    setSearchHistory(current => [...current, queryString]); // 📝 記錄搜尋歷史
+    setSearchHistory(current => [...current, queryString]); // 記錄搜尋歷史
   
     router.push(`/artwork?${queryString}`);
   }  
