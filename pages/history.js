@@ -1,11 +1,11 @@
 import { useAtom } from 'jotai';
-import { searchHistoryAtom } from '@/store';
+import { searchHistoryAtom } from '@/store'; 
+import { ListGroup, Button, Card } from 'react-bootstrap';
 import { useRouter } from 'next/router';
-import { ListGroup, Card, Button } from 'react-bootstrap';
-import styles from '@/styles/History.module.css';
+import styles from '@/styles/History.module.css'; 
 
 export default function History() {
-  const [searchHistory, setSearchHistory] = useAtom(searchHistoryAtom);
+  const [searchHistory, setSearchHistory] = useAtom(searchHistoryAtom); 
   const router = useRouter();
 
   let parsedHistory = [];
@@ -16,17 +16,15 @@ export default function History() {
     parsedHistory.push(Object.fromEntries(entries));
   });
 
-  console.log(parsedHistory);  // 這裡可以查看 parsedHistory 是如何組成的
-
   function historyClicked(e, index) {
     router.push(`/artwork?${searchHistory[index]}`);
   }
 
   function removeHistoryClicked(e, index) {
-    e.stopPropagation();
+    e.stopPropagation(); 
     setSearchHistory((current) => {
       let x = [...current];
-      x.splice(index, 1);
+      x.splice(index, 1); 
       return x;
     });
   }
@@ -46,7 +44,7 @@ export default function History() {
             <ListGroup.Item
               key={index}
               className={styles.historyListItem}
-              onClick={(e) => historyClicked(e, index)}
+              onClick={(e) => historyClicked(e, index)} 
             >
               {Object.keys(historyItem).map((key) => (
                 <span key={key}>
@@ -57,7 +55,7 @@ export default function History() {
                 className="float-end"
                 variant="danger"
                 size="sm"
-                onClick={(e) => removeHistoryClicked(e, index)}
+                onClick={(e) => removeHistoryClicked(e, index)} 
               >
                 &times;
               </Button>

@@ -1,9 +1,9 @@
 import useSWR from 'swr';
 import Error from 'next/error';
 import { Card, Button } from 'react-bootstrap';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAtom } from 'jotai';
-import { favouritesAtom } from '@/store';
+import { favouritesAtom } from '@/store'; 
 
 export default function ArtworkCardDetail({ objectID }) {
   const { data, error } = useSWR(
@@ -11,20 +11,28 @@ export default function ArtworkCardDetail({ objectID }) {
   );
 
   const [favouritesList, setFavouritesList] = useAtom(favouritesAtom);
-  const [showAdded, setShowAdded] = useState(favouritesList.includes(objectID));
 
-  function favouritesClicked() {
+  const [showAdded, setShowAdded] = useState(false);
+
+  useEffect(() => {
+    setShowAdded(favouritesList.includes(objectID)); 
+  }, [favouritesList, objectID]); 
+
+
+  const favouritesClicked = async () => {
     if (showAdded) {
+
       setFavouritesList(current => current.filter(fav => fav !== objectID));
       setShowAdded(false);
     } else {
+
       setFavouritesList(current => [...current, objectID]);
       setShowAdded(true);
     }
-  }
+  };
 
-  if (error) return <Error statusCode={404} />;
-  if (!data) return null;
+  if (error) return <Error statusCode={404} />;  
+  if (!data) return null;  
 
   return (
     <Card>

@@ -1,10 +1,18 @@
 import { useAtom } from 'jotai';
 import { favouritesAtom } from '@/store';
-import { Row, Col, Card } from 'react-bootstrap';
+import { Row, Col, Card, Alert } from 'react-bootstrap';
 import ArtworkCard from '@/components/ArtworkCard';
 
 export default function Favourites() {
   const [favouritesList] = useAtom(favouritesAtom);
+
+  if (favouritesList === null) {
+    return (
+      <Alert variant="danger">
+        There was an error loading your favourites. Please try again later.
+      </Alert>
+    );
+  }
 
   return (
     <>
